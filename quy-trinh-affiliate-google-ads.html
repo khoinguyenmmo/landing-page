@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quy Trình Affiliate Global với Google Ads</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap');
+
+  :root {
+    --yellow: #FFD93D;
+    --orange: #FF6B35;
+    --green: #06D6A0;
+    --blue: #118AB2;
+    --purple: #9B5DE5;
+    --red: #EF476F;
+    --dark: #1a1a2e;
+    --light: #f8f9ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(155,93,229,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(6,214,160,0.2) 0%, transparent 50%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    color: white;
+    position: relative;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--yellow); }
+  .hero p {
+    color: rgba(255,255,255,0.7);
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .stat {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 16px 24px;
+    color: white;
+  }
+  .stat-num {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--yellow);
+    display: block;
+  }
+  .stat-label { font-size: 13px; opacity: 0.7; }
+
+  /* CONTAINER */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  /* OVERVIEW */
+  .overview {
+    background: white;
+    margin: 40px auto;
+    max-width: 860px;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+  @media(min-width: 900px) {
+    .overview { margin-left: auto; margin-right: auto; }
+  }
+  .overview h2 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .flow-item {
+    background: var(--dark);
+    color: white;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    min-width: 120px;
+  }
+  .flow-item .num {
+    display: block;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 22px;
+    color: var(--yellow);
+    font-weight: 800;
+  }
+  .flow-arrow {
+    font-size: 24px;
+    color: var(--orange);
+    font-weight: 900;
+  }
+
+  /* PHASE */
+  .phase {
+    background: white;
+    border-radius: 24px;
+    padding: 36px;
+    margin: 24px 20px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+    border-left: 6px solid var(--blue);
+    position: relative;
+    overflow: hidden;
+  }
+  @media(min-width: 900px) {
+    .phase { margin-left: auto; margin-right: auto; max-width: 860px; }
+  }
+  .phase::before {
+    content: attr(data-emoji);
+    position: absolute;
+    right: 30px;
+    top: 20px;
+    font-size: 60px;
+    opacity: 0.15;
+  }
+  .phase.yellow { border-color: var(--yellow); }
+  .phase.green { border-color: var(--green); }
+  .phase.orange { border-color: var(--orange); }
+  .phase.purple { border-color: var(--purple); }
+  .phase.red { border-color: var(--red); }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .phase-num {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--dark);
+    color: var(--yellow);
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .phase-title h3 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .phase-title p { font-size: 14px; color: #666; margin-top: 2px; }
+
+  .time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--yellow);
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+  }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 16px; }
+  .step {
+    background: var(--light);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .step-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--dark);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .step-content h4 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .step-content p { font-size: 14px; color: #444; }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    border-left: 4px solid;
+  }
+  .highlight.tip { background: #fff9e6; border-color: var(--yellow); }
+  .highlight.warning { background: #fff0f3; border-color: var(--red); }
+  .highlight.success { background: #e6fff7; border-color: var(--green); }
+  .highlight.info { background: #e8f4fd; border-color: var(--blue); }
+  .highlight-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .highlight p, .highlight li { font-size: 14px; color: #444; }
+  .highlight ul { padding-left: 20px; }
+  .highlight li { margin-bottom: 4px; }
+
+  /* FORMULA BOX */
+  .formula {
+    background: var(--dark);
+    color: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 20px 0;
+    font-family: 'Baloo 2', sans-serif;
+  }
+  .formula-title { font-size: 13px; color: var(--yellow); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .formula-main { font-size: 20px; font-weight: 700; line-height: 1.6; }
+  .formula-main span { color: var(--yellow); }
+  .formula-example { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: rgba(255,255,255,0.7); }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    background: var(--dark);
+    color: var(--yellow);
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  td { padding: 12px 16px; border-bottom: 1px solid #eee; }
+  tr:nth-child(even) td { background: #f9f9ff; }
+  .check { color: var(--green); font-weight: 700; }
+  .cross { color: var(--red); font-weight: 700; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    padding: 12px 16px;
+    background: var(--light);
+    border-radius: 12px;
+  }
+  .checklist li::before {
+    content: '☐';
+    font-size: 18px;
+    color: var(--blue);
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+
+  /* WEEK PLAN */
+  .week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+  .week-card {
+    background: var(--light);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    border-top: 4px solid var(--blue);
+  }
+  .week-card.w1 { border-color: var(--purple); }
+  .week-card.w2 { border-color: var(--blue); }
+  .week-card.w3 { border-color: var(--orange); }
+  .week-card.w4 { border-color: var(--green); }
+  .week-num {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 8px;
+  }
+  .week-card h4 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .week-card p { font-size: 13px; color: #555; }
+
+  /* RULE BOX */
+  .rule-box {
+    background: linear-gradient(135deg, var(--dark), #2d2d5e);
+    color: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .rule-box .rule-emoji { font-size: 40px; margin-bottom: 12px; }
+  .rule-box h4 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--yellow);
+    margin-bottom: 10px;
+  }
+  .rule-box p { font-size: 15px; color: rgba(255,255,255,0.8); }
+  .rule-box strong { color: var(--yellow); }
+
+  /* CAMPAIGN STRUCT */
+  .campaign-tree {
+    background: #f0f4ff;
+    border-radius: 16px;
+    padding: 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 2;
+    margin: 16px 0;
+  }
+  .campaign-tree .l0 { color: var(--purple); font-weight: 700; font-size: 16px; }
+  .campaign-tree .l1 { color: var(--blue); padding-left: 24px; }
+  .campaign-tree .l2 { color: var(--dark); padding-left: 48px; }
+  .campaign-tree .l3 { color: #666; padding-left: 72px; font-size: 13px; }
+
+  /* MARKET TABLE */
+  .market-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0; }
+  .market-card {
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    border: 2px solid #eee;
+  }
+  .market-card.best { border-color: var(--green); background: #e6fff7; }
+  .market-card .flag { font-size: 36px; margin-bottom: 10px; }
+  .market-card h4 { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; margin-bottom: 8px; }
+  .market-card .cpc { font-size: 22px; font-weight: 800; color: var(--orange); font-family: 'Baloo 2', sans-serif; }
+  .market-card .cpc-label { font-size: 12px; color: #666; }
+  .best-badge {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 50px;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  /* FINAL */
+  .final {
+    background: linear-gradient(135deg, #1a1a2e, #2d2d5e);
+    padding: 60px 20px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .final h2 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 16px;
+  }
+  .final h2 span { color: var(--yellow); }
+  .final p { color: rgba(255,255,255,0.7); font-size: 16px; max-width: 500px; margin: 0 auto 30px; }
+  .final-steps {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .final-step {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 160px;
+  }
+  .final-step span {
+    display: block;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 28px;
+    color: var(--yellow);
+    margin-bottom: 4px;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 28px;
+    color: #ccc;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📚 Hướng dẫn từng bước</div>
+  <h1>Kiếm Tiền Affiliate<br><span>Với Google Ads</span></h1>
+  <p>Quy trình đơn giản đến mức học sinh lớp 6 cũng làm được — từ zero đến đơn hàng đầu tiên</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Giai đoạn rõ ràng</span></div>
+    <div class="stat"><span class="stat-num">60</span><span class="stat-label">Ngày có kết quả</span></div>
+    <div class="stat"><span class="stat-num">$3</span><span class="stat-label">Ngân sách/ngày để test</span></div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="overview">
+  <h2>🗺️ Toàn bộ hành trình trông như thế này</h2>
+  <div class="flow">
+    <div class="flow-item"><span class="num">1</span>Đăng ký<br>tài khoản</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><span class="num">2</span>Tìm sản<br>phẩm tốt</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><span class="num">3</span>Tính toán<br>trước</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><span class="num">4</span>Chạy<br>quảng cáo</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><span class="num">5</span>Tối ưu<br>& Scale</div>
+  </div>
+  <div class="highlight info" style="margin-top:24px">
+    <div class="highlight-title">💡 Nguyên tắc vàng</div>
+    <p>Không bao giờ bỏ tiền chạy quảng cáo khi chưa qua bước 1, 2, 3. Bước 1-3 tốn <strong>$0</strong> — chỉ tốn thời gian.</p>
+  </div>
+</div>
+
+<!-- PHASE 1 -->
+<div class="phase yellow" data-emoji="🛠️">
+  <div class="phase-header">
+    <div class="phase-num">1</div>
+    <div class="phase-title">
+      <h3>Chuẩn bị tài khoản</h3>
+      <p>Làm 1 lần duy nhất — không mất tiền</p>
+    </div>
+  </div>
+  <div class="time-badge">⏰ Thời gian: 2–3 ngày</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">💳</div>
+      <div class="step-content">
+        <h4>Bước 1.1 — Đăng ký Payoneer</h4>
+        <p>Đây là ví điện tử để nhận tiền từ nước ngoài về Việt Nam. Vào <strong>payoneer.com</strong> → đăng ký miễn phí → xác minh CCCD. Mất khoảng 1–2 ngày để được duyệt.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">🛒</div>
+      <div class="step-content">
+        <h4>Bước 1.2 — Đăng ký ShareASale</h4>
+        <p>Đây là nơi chứa hàng ngàn sản phẩm để bạn quảng cáo và nhận hoa hồng. Vào <strong>shareasale.com</strong> → Sign Up → chọn "I want to promote products". Điền thông tin thật, website có thể dùng trang Facebook cá nhân.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">📊</div>
+      <div class="step-content">
+        <h4>Bước 1.3 — Tạo tài khoản Google Ads</h4>
+        <p>Vào <strong>ads.google.com</strong> → tạo tài khoản bằng Gmail → khi hỏi tạo campaign đầu tiên, chọn "Switch to Expert Mode" → chọn "Create campaign without a goal". Chưa cần bỏ tiền ở bước này.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight tip">
+    <div class="highlight-title">⭐ Mẹo</div>
+    <p>ShareASale đôi khi từ chối nếu bạn không có website. Nếu bị từ chối, thử <strong>CJ.com</strong> (Commission Junction) — dễ được duyệt hơn.</p>
+  </div>
+</div>
+
+<div class="section-divider">↓</div>
+
+<!-- PHASE 2 -->
+<div class="phase" data-emoji="🔍">
+  <div class="phase-header">
+    <div class="phase-num">2</div>
+    <div class="phase-title">
+      <h3>Tìm sản phẩm có thể có lãi</h3>
+      <p>Đây là bước quan trọng nhất — làm đúng bước này = tiết kiệm 80% tiền test</p>
+    </div>
+  </div>
+  <div class="time-badge">⏰ Thời gian: 1 tuần</div>
+
+  <p style="margin-bottom:16px; font-size:15px;">Nguyên tắc đơn giản nhất: <strong>chỉ bán thứ mà người khác đang bán được.</strong> Nếu có người đang chi tiền quảng cáo cho sản phẩm đó nhiều tháng → có nghĩa là họ đang có lãi.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">🎯</div>
+      <div class="step-content">
+        <h4>Bước 2.1 — Vào ShareASale tìm sản phẩm</h4>
+        <p>Đăng nhập ShareASale → Click <strong>"Merchants"</strong> → <strong>"Search for Merchants"</strong> → Lọc theo: <em>Commission Rate: tối thiểu 15%</em> và <em>EPC (7 day): tối thiểu $1.00</em>. EPC là tiền mỗi 100 người click vào link → con số này cao = sản phẩm đang bán tốt.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">🕵️</div>
+      <div class="step-content">
+        <h4>Bước 2.2 — Kiểm tra xem có đối thủ đang chạy Ads không</h4>
+        <p>Lấy tên sản phẩm đó, gõ vào Google (chọn quốc gia Úc hoặc Canada bằng VPN). Nếu thấy <strong>có quảng cáo xuất hiện</strong> (chữ "Sponsored" phía trên) → có người đang bỏ tiền → có nghĩa là đang có lãi. Không thấy quảng cáo nào → bỏ qua sản phẩm đó.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">⏱️</div>
+      <div class="step-content">
+        <h4>Bước 2.3 — Kiểm tra đối thủ chạy bao lâu rồi</h4>
+        <p>Vào <strong>spyfu.com</strong> (miễn phí) → gõ domain của website đang chạy quảng cáo vào ô tìm kiếm → xem mục <em>"Paid Search History"</em>. Nếu họ chạy liên tục trên 3 tháng → <strong>sản phẩm này đang có lãi.</strong> Chạy dưới 1 tháng rồi dừng → bỏ qua.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight warning">
+    <div class="highlight-title">🚫 Ngành nên tránh khi mới bắt đầu</div>
+    <ul>
+      <li>Tài chính & bảo hiểm (CPC quá đắt — $3–10/click)</li>
+      <li>Luật pháp (CPC cao nhất thị trường)</li>
+      <li>Sản phẩm Amazon (hoa hồng chỉ 3–8%, không đủ bù Ads)</li>
+    </ul>
+  </div>
+
+  <div class="highlight success">
+    <div class="highlight-title">✅ Ngành tốt để bắt đầu</div>
+    <ul>
+      <li><strong>Pet supplies cao cấp</strong> — thức ăn, phụ kiện thú cưng organic (hoa hồng 15–25%)</li>
+      <li><strong>Outdoor & Survival gear</strong> — đồ cắm trại, dao, đèn pin cao cấp (10–20%)</li>
+      <li><strong>Home & Garden niche</strong> — đồ làm vườn, nội thất nhỏ (12–20%)</li>
+      <li><strong>Health devices</strong> — máy massage, thiết bị theo dõi sức khỏe (15–30%)</li>
+    </ul>
+  </div>
+
+  <p style="font-weight:700; margin-top:16px;">📌 Kết thúc bước này: bạn có 1 sản phẩm thỏa mãn cả 3 điều kiện trên.</p>
+</div>
+
+<div class="section-divider">↓</div>
+
+<!-- PHASE 3 -->
+<div class="phase green" data-emoji="🧮">
+  <div class="phase-header">
+    <div class="phase-num">3</div>
+    <div class="phase-title">
+      <h3>Tính toán trước khi bỏ 1 đồng</h3>
+      <p>Bước này giúp bạn biết sản phẩm có thể có lãi không — trước khi chạy</p>
+    </div>
+  </div>
+  <div class="time-badge">⏰ Thời gian: 1–2 ngày</div>
+
+  <div class="formula">
+    <div class="formula-title">🧮 CÔNG THỨC CPC TỐI ĐA</div>
+    <div class="formula-main">
+      CPC tối đa = <span>Hoa hồng</span> ÷ <span>75</span>
+    </div>
+    <div class="formula-example">
+      👉 Ý nghĩa: giả sử cứ 75 người click thì có 1 người mua (tỷ lệ 1.3%) — đây là mức thực tế của affiliate. Nếu CPC thực tế cao hơn con số này → không chạy.
+    </div>
+  </div>
+
+  <div class="highlight info">
+    <div class="highlight-title">📌 Ví dụ thực tế</div>
+    <ul>
+      <li>Sản phẩm pet food cao cấp: giá $120, hoa hồng 20% = <strong>$24/đơn</strong></li>
+      <li>CPC tối đa chấp nhận được: $24 ÷ 75 = <strong>$0.32/click</strong></li>
+      <li>Vào Keyword Planner kiểm tra → CPC thực tế ở Úc: <strong>$0.45/click</strong></li>
+      <li>→ $0.45 > $0.32 → <strong>Bỏ qua sản phẩm này, tìm cái khác</strong></li>
+    </ul>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">🔑</div>
+      <div class="step-content">
+        <h4>Cách dùng Google Keyword Planner</h4>
+        <p>Vào Google Ads → Tools → Keyword Planner → "Discover new keywords" → gõ tên sản phẩm → <strong>đổi vị trí sang Australia hoặc Canada</strong> → xem cột <em>"Top of page bid (high range)"</em> — đây là CPC thực tế bạn sẽ trả.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <div class="rule-emoji">🛑</div>
+    <h4>Quy tắc DỪNG ngay</h4>
+    <p>Nếu <strong>CPC thực tế > CPC tối đa</strong> của bạn → <strong>không chạy sản phẩm đó.</strong> Quay lại Bước 2 tìm sản phẩm khác. Đây không phải thất bại — đây là tiết kiệm tiền.</p>
+  </div>
+</div>
+
+<div class="section-divider">↓</div>
+
+<!-- PHASE 4 -->
+<div class="phase orange" data-emoji="🚀">
+  <div class="phase-header">
+    <div class="phase-num">4</div>
+    <div class="phase-title">
+      <h3>Setup và chạy quảng cáo</h3>
+      <p>Cấu trúc đơn giản nhất — không thêm không bớt</p>
+    </div>
+  </div>
+  <div class="time-badge">⏰ Thời gian: 10–14 ngày test</div>
+
+  <div class="market-cards">
+    <div class="market-card best">
+      <div class="flag">🇦🇺</div>
+      <h4>Úc</h4>
+      <div class="cpc">$0.3–0.8</div>
+      <div class="cpc-label">CPC trung bình</div>
+      <span class="best-badge">✓ Bắt đầu ở đây</span>
+    </div>
+    <div class="market-card best">
+      <div class="flag">🇨🇦</div>
+      <h4>Canada</h4>
+      <div class="cpc">$0.4–1.0</div>
+      <div class="cpc-label">CPC trung bình</div>
+      <span class="best-badge">✓ Bắt đầu ở đây</span>
+    </div>
+    <div class="market-card">
+      <div class="flag">🇬🇧</div>
+      <h4>UK</h4>
+      <div class="cpc">$0.5–1.5</div>
+      <div class="cpc-label">CPC trung bình</div>
+    </div>
+    <div class="market-card">
+      <div class="flag">🇺🇸</div>
+      <h4>Mỹ</h4>
+      <div class="cpc">$1.0–5.0</div>
+      <div class="cpc-label">CPC trung bình</div>
+    </div>
+  </div>
+
+  <p style="font-size:14px; color:#666; margin-bottom:20px;">→ Bắt đầu Úc/Canada vì CPC rẻ hơn Mỹ 50–70%. Khi có kết quả tốt → mở rộng sang Mỹ sau.</p>
+
+  <h4 style="font-family:'Baloo 2',sans-serif; font-size:17px; margin-bottom:12px;">📐 Cấu trúc campaign — copy y chang này</h4>
+  <div class="campaign-tree">
+    <div class="l0">📁 1 Campaign (Search Only)</div>
+    <div class="l1">├── Loại: Search Campaign</div>
+    <div class="l1">├── Bid strategy: Manual CPC (không dùng Smart Bidding)</div>
+    <div class="l1">├── Ngân sách: $3–5/ngày (~75k–125k đồng)</div>
+    <div class="l1">└── 📂 1 Ad Group duy nhất</div>
+    <div class="l2">├── 5–10 từ khóa Exact Match</div>
+    <div class="l2">├── 2 mẫu quảng cáo (để A/B test)</div>
+    <div class="l2">└── Location: Australia + Canada</div>
+    <div class="l3">⚠️ KHÔNG dùng Display, KHÔNG dùng Performance Max</div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">🔤</div>
+      <div class="step-content">
+        <h4>Cách chọn từ khóa đúng</h4>
+        <p>Dùng <strong>Exact Match</strong> bằng cách đặt từ khóa trong dấu ngoặc vuông: <em>[best dog food for senior dogs]</em>. Chỉ dùng 5–10 từ khóa. Ít từ khóa + đúng người = tiêu tiền hiệu quả hơn nhiều từ khóa rộng.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">✍️</div>
+      <div class="step-content">
+        <h4>Cách viết quảng cáo tiếng Anh (dù không giỏi tiếng Anh)</h4>
+        <p>Copy headline của đối thủ đang chạy → nhờ ChatGPT viết lại khác đi một chút → dán vào Google Ads. Cấu trúc đơn giản: <em>Headline = Lợi ích chính + Đối tượng</em>, <em>Description = Giải thích ngắn + Call to action</em>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">🔗</div>
+      <div class="step-content">
+        <h4>Dùng link gì trong quảng cáo</h4>
+        <p>Dùng thẳng <strong>link affiliate</strong> từ ShareASale. Không cần tự làm website. Google Ads cho phép redirect — kiểm tra bằng cách paste link vào trình duyệt xem có vào được trang sản phẩm không.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-box" style="margin-top:24px">
+    <div class="rule-emoji">⚖️</div>
+    <h4>Quy tắc 3X — Biết lúc nào dừng</h4>
+    <p>Nếu chi tiêu đạt <strong>3 lần hoa hồng</strong> mà chưa có đơn nào → <strong>dừng campaign đó ngay.</strong><br><br>Ví dụ: hoa hồng $24 → nếu chi $72 chưa có đơn → dừng, quay lại Bước 2 tìm sản phẩm mới.</p>
+  </div>
+</div>
+
+<div class="section-divider">↓</div>
+
+<!-- PHASE 5 -->
+<div class="phase purple" data-emoji="📈">
+  <div class="phase-header">
+    <div class="phase-num">5</div>
+    <div class="phase-title">
+      <h3>Đọc kết quả và tối ưu</h3>
+      <p>Làm gì khi campaign đã chạy được 7–10 ngày</p>
+    </div>
+  </div>
+  <div class="time-badge">⏰ Thời gian: Liên tục sau 10 ngày đầu</div>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Tình huống</th>
+        <th>Bạn thấy gì</th>
+        <th>Làm gì tiếp theo</th>
+      </tr>
+      <tr>
+        <td>🟢 Tốt</td>
+        <td>CTR > 3%, có đơn, lãi dương</td>
+        <td>Tăng ngân sách thêm 20–30%/tuần</td>
+      </tr>
+      <tr>
+        <td>🟡 Tín hiệu tốt</td>
+        <td>CTR > 3% nhưng chưa có đơn</td>
+        <td>Vấn đề ở trang sản phẩm — thử đổi sang merchant khác cùng ngành</td>
+      </tr>
+      <tr>
+        <td>🟠 Trung bình</td>
+        <td>CTR < 1%, CPC cao</td>
+        <td>Viết lại headline quảng cáo, thêm số cụ thể vào tiêu đề</td>
+      </tr>
+      <tr>
+        <td>🔴 Dừng ngay</td>
+        <td>Chi > 3x hoa hồng, 0 đơn</td>
+        <td>Áp dụng Quy tắc 3X — dừng, tìm sản phẩm mới</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="steps" style="margin-top:20px">
+    <div class="step">
+      <div class="step-icon">📋</div>
+      <div class="step-content">
+        <h4>Kiểm tra Search Terms Report mỗi 3 ngày</h4>
+        <p>Google Ads → Campaign → Keywords → Search Terms. Đây là danh sách TỪ KHÓA THỰC TẾ mà người dùng gõ trước khi click quảng cáo của bạn. Từ khóa nào không liên quan → thêm vào <strong>Negative Keywords</strong> để không tốn tiền vô ích nữa.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">🏆</div>
+      <div class="step-content">
+        <h4>Khi nào thì scale</h4>
+        <p>Chỉ scale khi: <strong>(1)</strong> đã có ít nhất 3 đơn trong 10 ngày, <strong>(2)</strong> ROI dương (hoa hồng > chi phí). Scale bằng cách tăng ngân sách 20–30% mỗi tuần — không tăng đột ngột vì sẽ làm Google Ads mất ổn định.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider">↓</div>
+
+<!-- WEEK PLAN -->
+<div class="phase red" data-emoji="📅" style="border-color: var(--purple)">
+  <div class="phase-header">
+    <div class="phase-num">📅</div>
+    <div class="phase-title">
+      <h3>Lịch làm việc 60 ngày</h3>
+      <p>Copy y chang — không cần suy nghĩ thêm</p>
+    </div>
+  </div>
+
+  <div class="week-grid">
+    <div class="week-card w1">
+      <div class="week-num">Tuần 1</div>
+      <h4>Chuẩn bị</h4>
+      <p>Đăng ký Payoneer, ShareASale, Google Ads. Xem giao diện, làm quen.</p>
+    </div>
+    <div class="week-card w2">
+      <div class="week-num">Tuần 2</div>
+      <h4>Research</h4>
+      <p>Tìm 5 sản phẩm qua bộ lọc. Spy đối thủ. Tính CPC tối đa cho từng sản phẩm.</p>
+    </div>
+    <div class="week-card w3">
+      <div class="week-num">Tuần 3–4</div>
+      <h4>Test nhỏ</h4>
+      <p>Chọn 1 sản phẩm tốt nhất. Setup campaign. Chạy $3–5/ngày. Theo dõi hàng ngày.</p>
+    </div>
+    <div class="week-card w4">
+      <div class="week-num">Tuần 5–8</div>
+      <h4>Tối ưu</h4>
+      <p>Áp dụng bảng tình huống. Dừng cái không hiệu quả. Tăng cái đang có tín hiệu tốt.</p>
+    </div>
+  </div>
+
+  <div class="highlight success" style="margin-top:20px">
+    <div class="highlight-title">🎯 Mục tiêu thực tế sau 60 ngày</div>
+    <ul>
+      <li>Đã test ít nhất 2–3 sản phẩm</li>
+      <li>Hiểu cách đọc data Google Ads</li>
+      <li>Có ít nhất 1 campaign với tín hiệu tốt (CTR > 3%)</li>
+      <li>Có case study thật — dù lãi hay chưa — để dạy học viên</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="overview" style="margin-top:24px">
+  <h2>✅ Checklist trước khi bỏ tiền chạy</h2>
+  <p style="margin-bottom:16px; font-size:14px; color:#555;">In ra và tick từng ô — nếu còn ô nào chưa tick thì chưa được chạy.</p>
+  <ul class="checklist">
+    <li>Đã đăng ký Payoneer và được duyệt</li>
+    <li>Đã đăng ký ShareASale và được chấp thuận ít nhất 1 merchant</li>
+    <li>Sản phẩm có hoa hồng tối thiểu $25/đơn</li>
+    <li>EPC của merchant trên ShareASale > $1.00</li>
+    <li>Đã tìm thấy đối thủ đang chạy Ads cho sản phẩm này</li>
+    <li>Đối thủ đó chạy liên tục trên 3 tháng (kiểm tra qua SpyFu)</li>
+    <li>Đã tính CPC tối đa và CPC thực tế thấp hơn con số đó</li>
+    <li>Campaign dùng Search Only + Manual CPC</li>
+    <li>Từ khóa là Exact Match, tối đa 10 từ khóa</li>
+    <li>Location đặt là Australia hoặc Canada</li>
+    <li>Đã đặt ngân sách tối đa $5/ngày</li>
+    <li>Biết quy tắc 3X — khi nào dừng campaign</li>
+  </ul>
+</div>
+
+<!-- FINAL -->
+<div class="final">
+  <h2>Nhớ 3 điều này là<br><span>đủ để bắt đầu</span></h2>
+  <p>Mọi thứ phức tạp đều có thể học sau — nhưng 3 điều này phải nằm lòng ngay từ đầu.</p>
+  <div class="final-steps">
+    <div class="final-step">
+      <span>🔍</span>
+      Chỉ bán thứ người khác đang bán được
+    </div>
+    <div class="final-step">
+      <span>🧮</span>
+      Tính toán trước khi bỏ 1 đồng
+    </div>
+    <div class="final-step">
+      <span>🛑</span>
+      Dừng đúng lúc bằng Quy tắc 3X
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
